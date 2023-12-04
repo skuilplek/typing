@@ -19,6 +19,10 @@
         </div>
         <div class="content">
           <ul class="result-details">
+            <li class="timetaken">
+              <p>Time:</p>
+              <span><b>0</b>s</span>
+            </li>
             <li class="time">
               <p>Time Left:</p>
               <span><b>MAXTIME</b>s</span>
@@ -58,6 +62,7 @@
           inpField = document.querySelector(".wrapper .input-field"),
           tryAgainBtn = document.querySelector(".content button"),
           timeTag = document.querySelector(".time span b"),
+          timeTakenTag = document.querySelector(".timetaken span b"),
           mistakeTag = document.querySelector(".mistake span"),
           wpmTag = document.querySelector(".wpm span"),
           cpmTag = document.querySelector(".cpm span");
@@ -65,6 +70,7 @@
         let timer,
           maxTime = MAXTIME,
           timeLeft = maxTime,
+          timeTaken = 0,
           charIndex = mistakes = isTyping = 0;
 
         function loadParagraph() {
@@ -122,7 +128,9 @@
         function initTimer() {
           if (timeLeft > 0) {
             timeLeft--;
+            timeTaken++;
             timeTag.innerText = timeLeft;
+            timeTakenTag.innerText = timeTaken;
             let wpm = Math.round(((charIndex - mistakes) / 5) / (maxTime - timeLeft) * 60);
             wpmTag.innerText = wpm;
           } else {
@@ -134,9 +142,11 @@
           loadParagraph();
           clearInterval(timer);
           timeLeft = maxTime;
+          timeTaken = 0;
           charIndex = mistakes = isTyping = 0;
           inpField.value = "";
           timeTag.innerText = timeLeft;
+          timeTakenTag.innerText = timeTaken;
           wpmTag.innerText = 0;
           mistakeTag.innerText = 0;
           cpmTag.innerText = 0;

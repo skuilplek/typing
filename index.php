@@ -100,7 +100,7 @@ function get_keyboard_chars($words = 50) {
     // Define the characters on the US keyboard
     $charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890`~!@#$%^&*()-_=+[{]}\|;:\'",<.>/? ';
     $charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';
-    // $charset = str_shuffle($charset);
+    $charset = str_shuffle($charset);
 
     // Define the length of each combination
     $combination_length = 6;
