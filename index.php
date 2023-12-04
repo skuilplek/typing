@@ -21,7 +21,6 @@ if (isset($_GET['data'])) {
         $data = '"' . implode('",' . "\n" . '"', $data) . '"';
     }
 
-    //TODO Calculate time based on amount of words
     $template = file_get_contents('theme/typing.tpl');
     $values = [
         'MAXTIME' => 120,
