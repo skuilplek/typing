@@ -67,7 +67,7 @@
       timeTakenTag = document.querySelector(".timetaken span b"),
       mistakeTag = document.querySelector(".mistake span"),
       wpmTag = document.querySelector(".wpm span"),
-      //cpmTag = document.querySelector(".cpm span");
+      cpmTag = document.querySelector(".cpm span");
       accuracyTag = document.querySelector(".accuracy span");
 
     let timer,
@@ -139,7 +139,7 @@
         wpm = wpm < 0 || !wpm || wpm === Infinity ? 0 : wpm;
         wpmTag.innerText = wpm;
         mistakeTag.innerText = mistakes;
-        //cpmTag.innerText = charIndex - mistakes;
+        cpmTag.innerText = charIndex - mistakes;
       } else {
         clearInterval(timer);
         inpField.value = "";
@@ -181,7 +181,6 @@
       timeTakenTag.innerText = timeTaken;
       wpmTag.innerText = 0;
       mistakeTag.innerText = 0;
-      //cpmTag.innerText = 0;
       accuracyTag.innerText = '100%';
     }
 
