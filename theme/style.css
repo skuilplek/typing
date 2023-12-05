@@ -63,7 +63,7 @@ body{
   border: 1px solid #bfbfbf;
 }
 .content-box .typing-text{
-  overflow: hidden;
+  overflow: scroll;
   max-height: 256px;
 }
 .typing-text::-webkit-scrollbar{

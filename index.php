@@ -2,6 +2,8 @@
 
 //https://www.codingnepalweb.com/typing-speed-test-game-html-javascript/
 
+//TODO Make keyboard image a popup image when clicking on a button
+
 if (isset($_GET['data'])) {
     $filename = $_GET['data'];
     $filename = urldecode(base64_decode($filename));
@@ -15,7 +17,7 @@ if (isset($_GET['data'])) {
                 continue;
             }
             $v = trim($v);
-            $v = str_replace('"', '&quot;', $v);
+            $v = str_replace('"', '\"', $v);
             $data[$x] = $v;
         }
         $data = '"' . implode('",' . "\n" . '"', $data) . '"';
