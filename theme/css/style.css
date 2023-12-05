@@ -7,7 +7,7 @@
   font-family: 'Poppins', sans-serif;
 }
 body{
-  background: url('/theme/background.png') no-repeat center center fixed;
+  background: url('/theme/img/background.png') no-repeat center center fixed;
   -webkit-background-size: cover;
   /* For WebKit*/
   -moz-background-size: cover;
@@ -47,7 +47,7 @@ body{
 .wrapper{
   width: 75%;
   padding: 15px;
-  /* background: url('/theme/keyboard.png') no-repeat center center fixed; */
+  /* background: url('/theme/img/keyboard.png') no-repeat center center fixed; */
   background: rgba(255, 255, 255, 0.8);;
   border-radius: 10px;
   box-shadow: 0 10px 15px rgba(0,0,0,0.05);

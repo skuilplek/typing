@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <title>Typing Practise</title>
-    <link rel="stylesheet" href="/theme/style.css?CCTIME">
+    <link rel="stylesheet" href="/theme/css/style.css?CCTIME">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 

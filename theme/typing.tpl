@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <title>Typing Practise</title>
-  <link rel="stylesheet" href="/theme/style.css?CCTIME">
+  <link rel="stylesheet" href="/theme/css/style.css?CCTIME">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
@@ -25,10 +25,6 @@
             <p>Time:</p>
             <span><b>0</b>s</span>
           </li>
-          <li class="time">
-            <p>Time Left:</p>
-            <span><b>MAXTIME</b>s</span>
-          </li>
           <li class="mistake">
             <p>Mistakes:</p>
             <span>0</span>
@@ -37,9 +33,13 @@
             <p>WPM:</p>
             <span>0</span>
           </li>
-          <li class="cpm">
-            <p>CPM:</p>
-            <span>0</span>
+          <li class="accuracy">
+            <p>Accuracy:</p>
+            <span>100%</span>
+          </li>
+          <li class="time">
+            <p>Time Left:</p>
+            <span><b>MAXTIME</b>s</span>
           </li>
         </ul>
         <button class="button">Again</button>
@@ -50,7 +50,7 @@
     <a class="button" style="padding:7px;" href="/index.php">Home</a>
   </div>
   <div class="keyboard">
-    <img src="/theme/keyboard.jpg" />
+    <img src="/theme/img/keyboard.jpg" />
   </div>
   <!-- <script src="/theme/js/paragraphs.js"></script> -->
   <script>
@@ -67,7 +67,8 @@
       timeTakenTag = document.querySelector(".timetaken span b"),
       mistakeTag = document.querySelector(".mistake span"),
       wpmTag = document.querySelector(".wpm span"),
-      cpmTag = document.querySelector(".cpm span");
+      //cpmTag = document.querySelector(".cpm span");
+      accuracyTag = document.querySelector(".accuracy span");
 
     let timer,
       maxTime = 120,
@@ -118,7 +119,7 @@
           if (charIndex > 0) {
             charIndex--;
             if (characters[charIndex].classList.contains("incorrect")) {
-              mistakes--;
+              //mistakes--; //Keep initial mistakes or remove them when they are corrected
             }
             characters[charIndex].classList.remove("correct", "incorrect");
           }
@@ -136,14 +137,23 @@
 
         let wpm = Math.round(((charIndex - mistakes) / 5) / (maxTime - timeLeft) * 60);
         wpm = wpm < 0 || !wpm || wpm === Infinity ? 0 : wpm;
-
         wpmTag.innerText = wpm;
         mistakeTag.innerText = mistakes;
-        cpmTag.innerText = charIndex - mistakes;
+        //cpmTag.innerText = charIndex - mistakes;
       } else {
         clearInterval(timer);
         inpField.value = "";
       }
+    }
+
+    function accuracy() {
+      let totalCharacters = currentParagraph.length;
+      let correct = totalCharacters - mistakes;
+      // console.log('tot: '+ totalCharacters+', correct: '+correct+', wrong: '+mistakes);
+
+      // let acc = Math.round((correct / totalCharacters) * 100);
+      let acc = (correct / totalCharacters) * 100;
+      accuracyTag.innerText = acc.toFixed(2) + "%";
     }
 
     function initTimer() {
@@ -154,6 +164,7 @@
         timeTakenTag.innerText = timeTaken;
         let wpm = Math.round(((charIndex - mistakes) / 5) / (maxTime - timeLeft) * 60);
         wpmTag.innerText = wpm;
+        accuracy();
       } else {
         clearInterval(timer);
       }
@@ -170,7 +181,8 @@
       timeTakenTag.innerText = timeTaken;
       wpmTag.innerText = 0;
       mistakeTag.innerText = 0;
-      cpmTag.innerText = 0;
+      //cpmTag.innerText = 0;
+      accuracyTag.innerText = '100%';
     }
 
     loadParagraph();
