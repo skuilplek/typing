@@ -48,9 +48,11 @@
   </div>
   <div class="home">
     <a class="button" style="padding:7px;" href="/index.php">Home</a>
+    <a class="button" style="padding:7px;" href="#!" onclick="toggleKeyboard()">Keyboard</a>
   </div>
-  <div class="keyboard">
+  <div class="keyboard " id="keyboard">
     <img src="/theme/img/keyboard.jpg" />
+    <button onclick="toggleKeyboard()">x</button>
   </div>
   <!-- <script src="/theme/js/paragraphs.js"></script> -->
   <script>
@@ -68,7 +70,7 @@
       mistakeTag = document.querySelector(".mistake span"),
       wpmTag = document.querySelector(".wpm span"),
       cpmTag = document.querySelector(".cpm span");
-      accuracyTag = document.querySelector(".accuracy span");
+    accuracyTag = document.querySelector(".accuracy span");
 
     let timer,
       maxTime = 120,
@@ -95,7 +97,7 @@
       const ranIndex = Math.floor(Math.random() * paragraphs.length);
       typingText.innerHTML = "";
       currentParagraph = paragraphs[ranIndex];
-      maxTime = countWords(currentParagraph)*5;
+      maxTime = countWords(currentParagraph) * 5;
       timeLeft = maxTime;
       timeTag.innerText = maxTime;
       paragraphs[ranIndex].split("").forEach(char => {
@@ -182,6 +184,11 @@
       wpmTag.innerText = 0;
       mistakeTag.innerText = 0;
       accuracyTag.innerText = '100%';
+    }
+
+    function toggleKeyboard() {
+      var keyboard = document.getElementById("keyboard");
+      keyboard.style.display = (keyboard.style.display === "none") ? "block" : "none";
     }
 
     loadParagraph();
