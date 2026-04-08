@@ -1,0 +1,4 @@
+Email draft: Hi team—please review PR #847 by Friday 5pm. Thanks!
+sudo apt update && apt install -y git; echo "Done at $(date)."
+Recipe: 2 cups flour, 1 tsp salt, 3 eggs (room temp), bake @ 350°F.
+Mix CASES: CamelCase snake_case and plain words in one tough line.

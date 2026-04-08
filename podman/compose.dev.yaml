@@ -1,0 +1,12 @@
+# Development stack: PHP + Apache. Project root is bind-mounted at /var/www/html.
+name: ${COMPOSE_PROJECT_NAME}
+
+services:
+  web:
+    image: docker.io/library/php:8.3-apache
+    container_name: ${CONTAINER_NAME}
+    ports:
+      - "${APP_PORT}:80"
+    volumes:
+      - ..:/var/www/html:Z
+    working_dir: /var/www/html
