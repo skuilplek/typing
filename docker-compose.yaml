@@ -1,0 +1,16 @@
+name: ${COMPOSE_PROJECT_NAME:-typing_app}
+
+services:
+  web:
+    image: ${APP_IMAGE:-typing-php8.3}
+    container_name: ${CONTAINER_NAME:-typing-app-web}
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8097}:80"
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - typing_data:/var/www/html/data
+
+volumes:
+  typing_data:
